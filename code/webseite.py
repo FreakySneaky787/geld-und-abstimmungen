@@ -316,6 +316,7 @@ def inhalt(groessen):
     <div class="dls">
 <a class="dl" href="downloads/{PDF}" download><strong>Ganze Studie</strong><span>Ergebnisse, Grenzen und der Rechenweg mit Beispiel auf {groessen["seiten"]} Seiten.</span><em>PDF · {groessen["pdf"]} MB</em></a>
 <a class="dl" href="downloads/{ZIP}" download><strong>Paket zum Nachrechnen</strong><span>Analyseplan, Code (Python), Daten, alle Tabellen und Grafiken.</span><em>ZIP · {groessen["zip"]} MB</em></a>
+<a class="dl" href="https://github.com/FreakySneaky787/geld-und-abstimmungen" rel="noreferrer"><strong>Alles auf GitHub</strong><span>Öffentliches Repository mit Text, Code, Daten und Änderungsverlauf.</span><em>GitHub</em></a>
     </div>
     <p class="chart-quelle">Weiterverwenden erlaubt: eigene Texte und Grafiken der Studie, auch in den PDF, unter {link("https://creativecommons.org/licenses/by/4.0/deed.de", "CC BY 4.0")} (Aaron Veider, politswiss.ch), eigener Programmcode unter MIT-Lizenz. Die Daten von Swissvotes stehen ebenfalls unter CC BY 4.0.</p>
 </section>
