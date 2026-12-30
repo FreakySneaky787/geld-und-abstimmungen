@@ -114,3 +114,7 @@ Deutscher Text, Tabellen, Grafiken, Code und ein Rechenweg, mit dem sich jede Za
 
 6. Ergänzt wurden die Angabe, ab welcher Grösse ein Zusammenhang erkennbar wäre, ein Rechenbeispiel und ein Binomialtest zu den Streitfällen in F2 (nur in `ergebnisse.json`).
 7. Zumofen (2016) wird in der Studie nicht zitiert. Der Volltext war nicht zugänglich, und die gefundenen Zusammenfassungen widersprechen sich. Neu aufgenommen ist Barbieri (2026).
+
+**30. Dezember 2026, nach der Veröffentlichung** (keine Zahl ändert sich):
+
+8. Zumofen (2016) wird nun doch zitiert (ersetzt Punkt 7). Gelesen wurden Auszüge, darunter der Abschnitt zu den Volksabstimmungen. Ergänzt sind ausserdem der stärkere Effekt bei Herausforderern (Jaquet, Sciarini und Gava), die fehlenden Beträge ab Juni 2026 und der Hinweis, dass der Geldvergleich nachträglich dazukam.

@@ -2,14 +2,14 @@
 
 **Was 114 eidgenössische Vorlagen über Werbung, Geld und Resultate zeigen**
 
-Studie für politswiss.ch, Stand 30. Dezember 2026. Nicht fachlich begutachtet. Fragen und Regeln wurden [vor dem Öffnen des Datensatzes festgelegt](ANALYSEPLAN.md). Die persönliche Meinung des Autors steht getrennt davon in einem eigenen Kasten am Ende.
+Studie für politswiss.ch, Stand 30. Dezember 2026. Nicht fachlich begutachtet. Fragen und Regeln wurden [vor dem Öffnen des Datensatzes festgelegt](ANALYSEPLAN.md), spätere Änderungen stehen dort mit Grund. Die persönliche Meinung des Autors steht getrennt davon in einem eigenen Kasten am Ende.
 
 ## Das Wichtigste in Kürze
 
 - **Auf den ersten Blick gibt es einen Zusammenhang.** Je 10 Prozentpunkte mehr Ja-Inserate lag der Ja-Anteil an der Urne im Schnitt 2,0 Prozentpunkte höher.
 - **Auf den zweiten Blick ist er nicht nachweisbar.** Sobald man berücksichtigt, wie stark die Parteien hinter einer Vorlage sind und ob es eine Volksinitiative ist, bleibt kein klarer Zusammenhang (−0,6 Punkte, Unsicherheitsbereich −1,6 bis +0,4).
 - **Parteien und Bundesrat sind die besseren Vorboten.** Die Seite mit mehr Inseraten gewann in 66 % der Fälle, die Seite des Bundesrats und das grössere Parteienlager in je 79 %.
-- **Die Seite mit mehr Geld gewann nur in der Hälfte der Fälle:** bei 10 von 20 Vorlagen seit 2024, gemessen an den deklarierten Einnahmen.
+- **Die Seite mit mehr Geld gewann nur in der Hälfte der Fälle:** bei 10 von 20 Vorlagen von März 2024 bis März 2026, gemessen an den deklarierten Einnahmen.
 - **Das beweist nicht, dass Geld wirkungslos ist.** Kleine Wirkungen kann diese Studie nicht ausschliessen, und bei knappen Abstimmungen können kleine Wirkungen entscheiden.
 
 ## Womit gerechnet wurde
@@ -64,7 +64,9 @@ Vorlagen mit mehr Inseraten gingen tendenziell knapper aus (Rangkorrelation −0
 
 ### 5. Beim Geld selbst: 10 von 20
 
-Für 20 Vorlagen zwischen März 2024 und März 2026 enthält der Datensatz deklarierte Einnahmen, zusammen 72,5 Millionen Franken. Die Seite mit mehr Geld gewann 10-mal, die Seite des Bundesrats 15-mal. Mit 20 Fällen ist das nur eine Momentaufnahme: Der Unsicherheitsbereich beim Geld reicht von 30 bis 70 %.
+Für 20 Vorlagen zwischen März 2024 und März 2026 enthält der Datensatz deklarierte Einnahmen, zusammen 72,5 Millionen Franken. Die Seite mit mehr Geld gewann 10-mal, die Seite des Bundesrats 15-mal. Mit 20 Fällen ist das nur eine Momentaufnahme: Der Unsicherheitsbereich beim Geld reicht von 30 bis 70 %. Dieser Vergleich war im ursprünglichen Plan nicht vorgesehen, er kam nachträglich dazu.
+
+Es fehlen die Vorlagen ab Juni 2026, weil der Datensatz dazu noch keine Beträge enthält. Darunter ist die Kampagne mit dem bis August 2026 höchsten gemeldeten Budget: die Initiative «Keine 10-Millionen-Schweiz» mit [16,27 Millionen Franken](https://www.srf.ch/news/schweiz/urnengang-vom-27-september-fast-acht-millionen-franken-fuer-den-abstimmungskampf-budgetiert). Dort hatte die Nein-Seite mehr Geld und gewann.
 
 ![Deklarierte Einnahmen und Resultat bei 20 Vorlagen](grafiken/4_geld_seit_2024.png)
 
@@ -75,16 +77,17 @@ Inserate und Geld zeigen meist in dieselbe Richtung (Rangkorrelation 0,73, Berei
 - **Korrelation ist nicht Ursache.** Wer eine Niederlage fürchtet, wirbt vielleicht mehr. Dann sieht Werbung wirkungslos aus, obwohl sie Schlimmeres verhindert hat.
 - **Kleine Wirkungen bleiben möglich.** Der Unsicherheitsbereich reicht bis +0,4 Punkte je 10 Punkte Ja-Inserate. Eine Verschiebung von 25 auf 75 % Ja-Inserate könnte also mit bis zu 2,2 Punkten verbunden sein. Die Masseneinwanderungsinitiative wurde 2014 mit [50,33 % Ja](https://swissvotes.ch/vote/580.00) angenommen.
 - **Vielleicht wird zu viel herausgerechnet.** Beeinflussen dieselben Geldgeber auch die Parolen der Parteien, dann verdeckt die Parteistärke einen Teil der Wirkung.
-- **Bundesrat und Rechtsform sind nicht trennbar.** Seit 2013 lehnte der Bundesrat jede Volksinitiative im Datensatz ab und befürwortete jede andere Vorlage.
+- **Bundesrat und Rechtsform sind nicht trennbar.** Seit 2013 lehnte der Bundesrat jede Volksinitiative im Datensatz ab und befürwortete jede andere Vorlage. Die 79 % erreicht also auch die einfache Regel «Initiativen scheitern, Behördenvorlagen gehen durch».
 - **Inserate sind nicht die ganze Kampagne.** Plakate, Online-Werbung und Versände fehlen. Die Zahl der Inserate nimmt laut Année Politique Suisse [seit 2020 deutlich ab](https://swissvotes.ch/attachments/5c92d3d2c9c0fa13d478622d0be53e255b6203c2536eb8462124b5725d04476c).
 - **Beim Geld gibt es Lücken.** Offenlegen muss nur, wer [mehr als 50 000 Franken](https://www.srf.ch/news/schweiz/urnengang-vom-27-september-fast-acht-millionen-franken-fuer-den-abstimmungskampf-budgetiert) aufwendet. Die Angaben stammen [von den Kampagnen selbst](https://swissvotes.ch/page/dataset/codebook-de.pdf). Ab Juni 2026 fehlen sie im Datensatz noch.
 - **Keine Aussage über einzelne Personen.** Die Daten beschreiben Vorlagen, nicht Stimmende.
 
 ## Gegenargumente und andere Studien
 
-Mit ⚠ markierte Studien konnten nicht im Volltext geprüft werden. Die Angaben beruhen auf Zusammenfassungen und sind entsprechend unsicher.
+Mit ⚠ markierte Studien konnten nicht im Volltext geprüft werden. Die Angaben beruhen auf Zusammenfassungen oder Auszügen und sind entsprechend unsicher.
 
-- **Geld wirkt doch.** ⚠ [Jaquet, Sciarini und Gava](https://archive-ouverte.unige.ch/unige:148423) untersuchten 323 eidgenössische Vorlagen und finden, dass Kampagnenausgaben beiden Lagern nützen. Auch sie betonen, wie wichtig das Parteienbündnis hinter der Regierung ist. Sie nutzen mehr Vorlagen und eine andere Messung.
+- **Geld wirkt doch.** ⚠ [Jaquet, Sciarini und Gava](https://archive-ouverte.unige.ch/unige:148423) untersuchten 323 eidgenössische Vorlagen und finden, dass Kampagnenausgaben beiden Lagern nützen, den Herausforderern der Regierung sogar stärker. Auch sie betonen, wie wichtig das Parteienbündnis hinter der Regierung ist. Sie nutzen mehr Vorlagen und eine andere Messung.
+- **Sehr grosse Kampagnen könnten eine Ausnahme sein.** ⚠ [Zumofen (2016, Universität Bern)](https://www.anneepolitique.swiss/static_files/2016_zumofen.pdf) nutzte in einer Masterarbeit für 2013 bis 2015 Inserate aus derselben Sammlung, verglich aber ähnliche Kantone. Insgesamt zeigt die Arbeit keinen klaren Effekt, bei Kampagnen mit mehr als 1200 Inseraten aber einen deutlichen. Dieser Befund beruht auf nur 22 Kantonsvergleichen.
 - **Werbung kann einzelne Menschen überzeugen.** ⚠ [Barbieri](https://onlinelibrary.wiley.com/doi/10.1111/spsr.70056) findet bei einer Klimavorlage Wirkungen, aber vor allem bei Personen, die sehr viel Werbung sehen konnten. Eine Wirkung auf Einzelne kann in einem Vergleich ganzer Vorlagen unsichtbar bleiben.
 - **Beide Seiten heben sich auf.** Wenn beide Lager werben, kann sich die Wirkung ausgleichen. «Kein Zusammenhang» hiesse dann nicht «keine Wirkung».
 - **Geld wirkt früher.** Zum Beispiel beim Sammeln von Unterschriften oder bei der Frage, welche Themen überhaupt vors Volk kommen. Das misst diese Studie nicht.
