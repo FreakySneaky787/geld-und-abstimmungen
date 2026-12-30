@@ -106,6 +106,8 @@ Der [Rechenweg](RECHENWEG.md) erklärt jeden Schritt mit einem Beispiel. Code, D
 >
 > **Geld sollte nicht ganze Abstimmungen entscheiden.**
 >
-> **Verhältnis zur Studie:** Die Studie zeigt nicht, dass Geld heute Abstimmungen entscheidet. Sie kann es für knappe Abstimmungen aber auch nicht ausschliessen. Die Empfehlung beschreibt, wie es sein *soll*, und lässt sich mit Zahlen weder beweisen noch widerlegen.
+> **Empfehlung: mehr Transparenz.** Kampagnen sollen ihre Finanzierung schon unterhalb der heutigen Schwelle von [50 000 Franken](https://www.srf.ch/news/schweiz/urnengang-vom-27-september-fast-acht-millionen-franken-fuer-den-abstimmungskampf-budgetiert) offenlegen müssen.
 >
-> **Gegenposition:** Kampagnen brauchen Geld, um Stimmberechtigte überhaupt zu erreichen und zu informieren. Wer dafür bezahlt, beteiligt sich an der politischen Debatte. Strengere Regeln könnten auch kleine Gruppen treffen, die sich erst bekannt machen müssen.
+> **Verhältnis zur Studie:** Die Studie zeigt nicht, dass Geld heute Abstimmungen entscheidet. Sie kann es für knappe Abstimmungen aber auch nicht ausschliessen. Ein Grund dafür sind Lücken in den Daten: Was unter der Schwelle liegt, bleibt unsichtbar. Mehr Transparenz würde den Einfluss von Geld nicht verhindern, aber besser überprüfbar machen.
+>
+> **Preis und Gegenposition:** Kleine Komitees hätten mehr Aufwand. Kampagnen brauchen zudem Geld, um Stimmberechtigte überhaupt zu erreichen und zu informieren, und wer dafür bezahlt, beteiligt sich an der politischen Debatte. Man kann deshalb auch finden, dass die heutige Schwelle genügt.
