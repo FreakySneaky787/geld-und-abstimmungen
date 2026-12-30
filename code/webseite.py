@@ -24,6 +24,7 @@ BESCHREIBUNG = ("Hängen Inserate und Kampagnengeld mit dem Ausgang von Volksabs
 CODEBUCH = "https://swissvotes.ch/page/dataset/codebook-de.pdf"
 APS = "https://swissvotes.ch/attachments/5c92d3d2c9c0fa13d478622d0be53e255b6203c2536eb8462124b5725d04476c"
 SRF = "https://www.srf.ch/news/schweiz/urnengang-vom-27-september-fast-acht-millionen-franken-fuer-den-abstimmungskampf-budgetiert"
+ZUMOFEN = "https://www.anneepolitique.swiss/static_files/2016_zumofen.pdf"
 
 KURZ = {"665": "13. AHV-Rente", "666": "Renteninitiative", "667": "Prämien-Entlastung", "668": "Kostenbremse",
         "669": "Körperliche Unversehrtheit", "670": "Stromgesetz", "671": "Biodiversität", "672": "BVG-Reform",
@@ -237,14 +238,14 @@ def inhalt(groessen):
         <div class="kachel"><strong>{z(h["je_10_punkte"], 1, True)}</strong><span>mit Parteistärke und Rechtsform: kein klarer Zusammenhang mehr ({z(h["bereich_unten"], 1, True)} bis {z(h["bereich_oben"], 1, True)})</span></div>
         <div class="kachel"><strong>{f2["Mehr Inserate"]["quote"]:.0f} %</strong><span>der Abstimmungen gewann die Seite mit mehr Inseraten</span></div>
         <div class="kachel"><strong>{f2["Position des Bundesrats"]["quote"]:.0f} %</strong><span>gewann die Seite des Bundesrats, ebenso oft das grössere Parteienlager</span></div>
-        <div class="kachel"><strong>{g["treffer"]["treffer"]} von {g["treffer"]["n"]}</strong><span>Vorlagen seit 2024 gewann die Seite mit mehr deklariertem Geld</span></div>
+        <div class="kachel"><strong>{g["treffer"]["treffer"]} von {g["treffer"]["n"]}</strong><span>Vorlagen von März 2024 bis März 2026 gewann die Seite mit mehr deklariertem Geld</span></div>
     </div>
 </section>
 
 <section aria-labelledby="t-wie">
     <h2 id="t-wie">So wurde gerechnet</h2>
     <ol class="schritte">
-        <li><strong>Plan zuerst</strong>Fragen, Auswahl und Rechenregeln wurden festgelegt, bevor der Datensatz geöffnet wurde.</li>
+        <li><strong>Plan zuerst</strong>Fragen, Auswahl und Rechenregeln wurden festgelegt, bevor der Datensatz geöffnet wurde. Spätere Änderungen stehen mit Grund im Analyseplan (im Paket zum Nachrechnen). Der Geldvergleich («{g["treffer"]["treffer"]} von {g["treffer"]["n"]}») kam erst nachträglich dazu.</li>
         <li><strong>Öffentliche Daten</strong>{link("https://swissvotes.ch/page/dataset", "Swissvotes")} der Universität Bern: Resultate, Parolen, Inserate aus {link(CODEBUCH, "rund 50 Printmedien")} seit 2013, Kampagnengeld seit 2024.</li>
         <li><strong>{a["hauptauswertung"]} Vorlagen</strong>{a["initiativen"]} Volksinitiativen und {a["behoerdenvorlagen"]} Vorlagen der Behörden, März 2013 bis Juni 2026, mit mindestens 10 klaren Ja- oder Nein-Inseraten.</li>
         <li><strong>Doppelt gerechnet</strong>Eine zweite, unabhängig geschriebene Rechnung kommt bei den wichtigsten Zahlen auf dasselbe.</li>
@@ -282,6 +283,9 @@ def inhalt(groessen):
     <h2 id="t-geld">Und das Geld selbst?</h2>
     <p class="text">Seit 2024 müssen Kampagnen ihre Einnahmen offenlegen. Für {g["vorlagen"]} Vorlagen liegen Zahlen vor, zusammen {z(g["summe_mio"])} Millionen Franken. Die Seite mit mehr Geld gewann
        {g["treffer"]["treffer"]}-mal, die Seite des Bundesrats {g["treffer_bundesrat"]["treffer"]}-mal. Mit so wenigen Fällen ist das nur eine Momentaufnahme.</p>
+    <p class="text">Es fehlen die Vorlagen ab Juni 2026, weil der Datensatz dazu noch keine Beträge enthält. Darunter ist die Kampagne mit dem bis August 2026 höchsten gemeldeten Budget: die Initiative
+       «Keine 10-Millionen-Schweiz» mit {link(SRF, "16,27 Millionen Franken")}. Dort hatte die
+       Nein-Seite mehr Geld und gewann.</p>
     {geld()}
 </section>
 
@@ -289,7 +293,9 @@ def inhalt(groessen):
     <h2 id="t-gegen">Gegenargumente und andere Studien</h2>
     <ul class="text">
         <li><strong>Geld wirkt doch.</strong> {link("https://archive-ouverte.unige.ch/unige:148423", "Jaquet, Sciarini und Gava")} untersuchten 323 eidgenössische Vorlagen und finden, dass
-            Kampagnenausgaben beiden Lagern nützen. <em>Unsicher: nur die Zusammenfassung geprüft.</em></li>
+            Kampagnenausgaben beiden Lagern nützen, den Herausforderern der Regierung sogar stärker. <em>Unsicher: nur die Zusammenfassung geprüft.</em></li>
+        <li><strong>Sehr grosse Kampagnen könnten eine Ausnahme sein.</strong> {link(ZUMOFEN, "Zumofen (2016, Universität Bern)")} nutzte in einer Masterarbeit für 2013 bis 2015 Inserate aus derselben
+            Sammlung, verglich aber ähnliche Kantone. Insgesamt zeigt die Arbeit keinen klaren Effekt, bei Kampagnen mit mehr als 1200 Inseraten aber einen deutlichen. Dieser Befund beruht auf nur 22 Kantonsvergleichen.</li>
         <li><strong>Werbung kann Einzelne überzeugen.</strong> {link("https://onlinelibrary.wiley.com/doi/10.1111/spsr.70056", "Barbieri")} findet bei einer Klimavorlage Wirkungen, vor allem bei Personen,
             die sehr viel Werbung sehen konnten. <em>Unsicher: nur die Zusammenfassung geprüft.</em></li>
         <li><strong>Beide Seiten heben sich auf.</strong> Wenn beide Lager werben, kann sich die Wirkung ausgleichen. «Kein Zusammenhang» hiesse dann nicht «keine Wirkung».</li>
@@ -305,6 +311,7 @@ def inhalt(groessen):
         <li><strong>Korrelation ist nicht Ursache.</strong> Wer eine Niederlage fürchtet, wirbt vielleicht mehr. Dann sieht Werbung wirkungslos aus, obwohl sie Schlimmeres verhindert hat.</li>
         <li><strong>Kleine Wirkungen bleiben möglich.</strong> Eine Verschiebung von 25 auf 75 % Ja-Inserate könnte mit bis zu {z(5 * h["bereich_oben"])} Prozentpunkten mehr Ja verbunden sein. Bei knappen Abstimmungen kann das entscheiden.</li>
         <li><strong>Vielleicht wird zu viel herausgerechnet.</strong> Beeinflussen dieselben Geldgeber auch die Parolen der Parteien, verdeckt die Parteistärke einen Teil der Wirkung.</li>
+        <li><strong>Bundesrat und Art der Vorlage sind nicht trennbar.</strong> Der Bundesrat lehnte seit 2013 jede Volksinitiative im Datensatz ab und befürwortete jede andere Vorlage. Die {f2["Position des Bundesrats"]["quote"]:.0f} % erreicht also auch die einfache Regel «Initiativen scheitern, Behördenvorlagen gehen durch».</li>
         <li><strong>Inserate sind nicht die ganze Kampagne.</strong> Plakate, Online-Werbung und Versände fehlen. Die Zahl der Inserate nimmt {link(APS, "seit 2020 deutlich ab")}.</li>
         <li><strong>Beim Geld gibt es Lücken.</strong> Offenlegen muss nur, wer {link(SRF, "mehr als 50 000 Franken")} aufwendet. Die Angaben stammen von den Kampagnen selbst.</li>
         <li>Die Studie ist die Arbeit eines Einzelnen und nicht fachlich begutachtet.</li>
