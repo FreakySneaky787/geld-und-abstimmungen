@@ -24,4 +24,8 @@ python code/grafiken.py    # zeichnet die Grafiken
 
 ## Lizenz
 
-Daten: Swissvotes, Année Politique Suisse, Universität Bern, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Für Text und Code ist noch keine Lizenz festgelegt.
+| Teil | Lizenz | Bei Weiterverwendung nennen |
+|---|---|---|
+| Code (`code/`) | [MIT](LICENSE) | Lizenztext mitgeben |
+| Texte, PDF, Tabellen und Grafiken | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) | Aaron Veider, politswiss.ch |
+| Datensatz (`data/`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) | Swissvotes, Année Politique Suisse, Universität Bern |

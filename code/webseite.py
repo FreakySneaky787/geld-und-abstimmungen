@@ -317,6 +317,7 @@ def inhalt(groessen):
 <a class="dl" href="downloads/{PDF}" download><strong>Ganze Studie</strong><span>Ergebnisse, Grenzen und der Rechenweg mit Beispiel auf {groessen["seiten"]} Seiten.</span><em>PDF · {groessen["pdf"]} MB</em></a>
 <a class="dl" href="downloads/{ZIP}" download><strong>Paket zum Nachrechnen</strong><span>Analyseplan, Code (Python), Daten, alle Tabellen und Grafiken.</span><em>ZIP · {groessen["zip"]} MB</em></a>
     </div>
+    <p class="chart-quelle">Weiterverwenden erlaubt: Text und Grafiken unter {link("https://creativecommons.org/licenses/by/4.0/deed.de", "CC BY 4.0")} (Aaron Veider, politswiss.ch), Code unter MIT-Lizenz, Daten von Swissvotes unter CC BY 4.0.</p>
 </section>
 
 <aside class="meinung" aria-labelledby="t-meinung">

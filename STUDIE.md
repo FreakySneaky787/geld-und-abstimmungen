@@ -100,6 +100,8 @@ Der [Rechenweg](RECHENWEG.md) erklärt jeden Schritt mit einem Beispiel. Code, D
 
 **Datenquelle:** Swissvotes (2026). *Swissvotes – die Datenbank der eidgenössischen Volksabstimmungen.* Année Politique Suisse, Universität Bern. Online: www.swissvotes.ch. Abgerufen am 30.12.2026.
 
+**Lizenz:** Text und Grafiken [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), Aaron Veider, politswiss.ch. Code MIT.
+
 > ## Meinung des Autors
 >
 > *Persönliche Empfehlung von Aaron Veider. Das ist eine Wertung, kein Ergebnis der Studie und nicht Teil des neutralen PolitSwiss-Angebots.*
