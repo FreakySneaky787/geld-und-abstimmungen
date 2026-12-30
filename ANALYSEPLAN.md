@@ -102,4 +102,10 @@ Deutscher Text, Tabellen, Grafiken, Code und ein Rechenweg, mit dem sich jede Za
 
 ## Änderungen
 
-Noch keine.
+**30. Dezember 2026, nach der Datenprüfung, aber vor der ersten Berechnung eines Zusammenhangs:**
+
+1. **`br-pos` fällt aus dem Hauptmodell.** Seit 2013 lehnte der Bundesrat jede der 66 Volksinitiativen ab und befürwortete jede andere Vorlage (Stichfrage ausgenommen). `br-pos` und «Volksinitiative» enthalten also dieselbe Information. Im Modell bleibt nur «Volksinitiative». Beide Einflüsse lassen sich mit diesen Daten **nicht** trennen.
+2. **Gemeinsame Kampagnen.** Nr. 614/615 und 659/660 haben identische Inseratezahlen, Nr. 674/675 identische Einnahmen. Zusätzliche Robustheitsprüfung: jedes Paar zählt nur einmal (Mittelwert der Resultate). In F5 zählt das Paar 674/675 nur einmal, soweit Inserate vorliegen.
+3. **F4:** `inserate-je-ausgabe` fehlt ab 2024. Zusätzlich wird deshalb mit `inserate-total` gerechnet.
+4. **Ergänzung, nicht Teil des ursprünglichen Plans:** Trefferquote der Seite mit den höheren deklarierten Einnahmen seit 2024. Nur beschreibend.
+5. **Finanzdaten:** Vorlagen, bei denen beide Seiten 0 Franken ausweisen (Bargeld, Nr. 682.1/682.2), haben keinen Anteil und fallen dort weg.
