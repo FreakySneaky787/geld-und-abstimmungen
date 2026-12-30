@@ -2,7 +2,7 @@
 
 **Was 114 eidgenössische Vorlagen über Werbung, Geld und Resultate zeigen**
 
-Studie für politswiss.ch, Stand 30. Dezember 2026. Nicht fachlich begutachtet. Fragen und Regeln wurden [vor dem Öffnen des Datensatzes festgelegt](ANALYSEPLAN.md).
+Studie für politswiss.ch, Stand 30. Dezember 2026. Nicht fachlich begutachtet. Fragen und Regeln wurden [vor dem Öffnen des Datensatzes festgelegt](ANALYSEPLAN.md). Die persönliche Meinung des Autors steht getrennt davon in einem eigenen Kasten am Ende.
 
 ## Das Wichtigste in Kürze
 
@@ -99,3 +99,13 @@ Wer wissen will, wie eine Abstimmung ausgeht, schaut besser auf die Parteien und
 Der [Rechenweg](RECHENWEG.md) erklärt jeden Schritt mit einem Beispiel. Code, Daten und alle Tabellen liegen bei.
 
 **Datenquelle:** Swissvotes (2026). *Swissvotes – die Datenbank der eidgenössischen Volksabstimmungen.* Année Politique Suisse, Universität Bern. Online: www.swissvotes.ch. Abgerufen am 30.12.2026.
+
+> ## Meinung des Autors
+>
+> *Persönliche Empfehlung von Aaron Veider. Das ist eine Wertung, kein Ergebnis der Studie und nicht Teil des neutralen PolitSwiss-Angebots.*
+>
+> **Geld sollte nicht ganze Abstimmungen entscheiden.**
+>
+> **Verhältnis zur Studie:** Die Studie zeigt nicht, dass Geld heute Abstimmungen entscheidet. Sie kann es für knappe Abstimmungen aber auch nicht ausschliessen. Die Empfehlung beschreibt, wie es sein *soll*, und lässt sich mit Zahlen weder beweisen noch widerlegen.
+>
+> **Gegenposition:** Kampagnen brauchen Geld, um Stimmberechtigte überhaupt zu erreichen und zu informieren. Wer dafür bezahlt, beteiligt sich an der politischen Debatte. Strengere Regeln könnten auch kleine Gruppen treffen, die sich erst bekannt machen müssen.
