@@ -63,8 +63,8 @@ STIL = """
 .balken.eng { gap: 4px; }
 .tabelle-hoch { max-height: 420px; overflow: auto; margin-top: 8px; }
 .meinung .these { font-family: var(--font-serif); font-size: 21px; font-weight: 600; line-height: 1.35; margin-bottom: 12px; }
-p.text a, li a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line-strong); }
-p.text a:hover, li a:hover { color: var(--red); text-decoration-color: var(--red); }
+p.text a, li a, .name a, .b-lab a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line-strong); }
+p.text a:hover, li a:hover, .name a:hover, .b-lab a:hover { color: var(--red); text-decoration-color: var(--red); }
 @media (max-width: 560px) { .pkt, .pkt.m1 { width: 8px; height: 8px; margin: -4px 0 0 -4px; } .pkt.m2 { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; } .feld { aspect-ratio: 1; }
     .name, .ecke { font-size: 11px; } .name.breit { display: none; } .chart { padding: 14px 12px 10px; } }
 """
@@ -111,8 +111,22 @@ def link(url, text):
     return f'<a href="{url}" rel="noreferrer">{text}</a>'
 
 
-def swissvotes(anr):
-    return f"https://swissvotes.ch/vote/{float(anr):.2f}"
+ARCHIV = {}  # Swissvotes-Nummer -> Seite im Abstimmungsarchiv von PolitSwiss, gefüllt in lade_archiv()
+
+
+def lade_archiv(site):
+    """Ab 2022 hat jede Vorlage eine eigene Seite, ältere stehen in der Archivliste (?nr=)."""
+    seite = (site / "abstimmungen" / "index.html").read_text(encoding="utf-8")
+    slugs = dict(re.findall(r'"(\d{4}-\d\d-\d\d\|.*)": "([a-z0-9-]+)"', seite))
+    for v in json.loads((site / "shared" / "data" / "abstimmungen.json").read_text(encoding="utf-8"))["vorlagen"]:
+        ARCHIV[v["quelle_url"].split("/vote/")[1]] = f'../abstimmungen/{slugs[v["datum"] + "|" + v["titel"]]}/index.html'
+    for nr in re.findall(r'"nr":\s*"([\d.]+)"', (site / "abstimmungen" / "archiv-1848-2021.js").read_text(encoding="utf-8")):
+        ARCHIV[nr] = f"../abstimmungen/index.html?nr={float(nr):g}"
+
+
+def vorlage(anr, text):
+    """Jede erwähnte Abstimmung führt ins Archiv. Dort steht auch der Link zu Swissvotes."""
+    return f'<a href="{ARCHIV[f"{float(anr):.2f}"]}">{text}</a>'
 
 
 def streudiagramm():
@@ -131,21 +145,21 @@ def streudiagramm():
             x, y = float(r["ins_anteil"]) + dx, 100 - float(r["ja_volk"]) - dy
             schub = ("translateY(-50%)", "translate(-100%, -50%)", "translate(-50%, -50%)")[art]
             breit = " breit" if r["anr"] in ("665", "671", "639") else ""  # auf dem Handy ausgeblendet, dort zu eng
-            marken.append(f'<span class="name{breit}" style="left:{x:.2f}%;top:{y:.2f}%;transform:{schub}">{text}</span>')
-    tab = "".join(f'<tr><td>{r["datum"]}</td><td>{link(swissvotes(r["anr"]), html.escape(r["titel"]))}</td>'
+            marken.append(f'<span class="name{breit}" style="left:{x:.2f}%;top:{y:.2f}%;transform:{schub}">{vorlage(r["anr"], text)}</span>')
+    tab = "".join(f'<tr><td>{r["datum"]}</td><td>{vorlage(r["anr"], html.escape(r["titel"]))}</td>'
                   f'<td>{z(float(r["ins_anteil"]), 0)} %</td><td>{z(float(r["ja_volk"]))} %</td></tr>' for r in reversed(zeilen))
     a = E["auswahl"]
     ys = "".join(f'<span style="top:{100 - v}%">{v}</span>' for v in range(0, 101, 20))
     xs = "".join(f'<span style="left:{v}%">{v}</span>' for v in range(0, 101, 20))
     return f"""<figure class="chart" data-kein-glossar><figcaption class="chart-titel">Anteil der Ja-Inserate und Ja-Anteil an der Urne (%), jeder Punkt eine Vorlage</figcaption>
 <ul class="legende"><li><span class="marke m1"></span>Volksinitiativen ({a["initiativen"]})</li><li><span class="marke m2"></span>Vorlagen der Behörden ({a["behoerdenvorlagen"]})</li></ul>
-<div class="streu" role="img" aria-label="Streudiagramm mit {a["hauptauswertung"]} Vorlagen. Die Punkte streuen breit: Viele Vorlagen mit viel Ja-Werbung wurden abgelehnt, einige mit wenig Ja-Werbung angenommen. Alle Werte stehen in der Tabelle darunter.">
-<div class="streu-y">{ys}</div><div class="feld"><i class="mitte-x"></i><i class="mitte-y"></i>
+<div class="streu" role="group" aria-label="Streudiagramm mit {a["hauptauswertung"]} Vorlagen. Die Punkte streuen breit: Viele Vorlagen mit viel Ja-Werbung wurden abgelehnt, einige mit wenig Ja-Werbung angenommen. Alle Werte stehen in der Tabelle darunter.">
+<div class="streu-y" aria-hidden="true">{ys}</div><div class="feld"><i class="mitte-x"></i><i class="mitte-y"></i>
 {"".join(punkte)}
 {"".join(marken)}
 <span class="ecke lo">Ja trotz mehr Nein-Werbung</span><span class="ecke ru">Nein trotz mehr Ja-Werbung</span></div>
-<div class="streu-x">{xs}</div><div class="streu-titel">Anteil der Ja-Inserate (%), senkrecht: Ja-Anteil an der Urne (%)</div></div>
-<p class="chart-quelle">Punkt berühren oder mit der Maus darüberfahren zeigt die Vorlage. Daten: {link("https://swissvotes.ch/page/dataset", "Swissvotes")}, Stand 30.11.2026 (CC BY 4.0), eigene Berechnung.</p>
+<div class="streu-x" aria-hidden="true">{xs}</div><div class="streu-titel">Anteil der Ja-Inserate (%), senkrecht: Ja-Anteil an der Urne (%)</div></div>
+<p class="chart-quelle">Punkt berühren oder mit der Maus darüberfahren zeigt die Vorlage. Namen und Tabelle führen ins Abstimmungsarchiv. Daten: {link("https://swissvotes.ch/page/dataset", "Swissvotes")}, Stand 30.11.2026 (CC BY 4.0), eigene Berechnung.</p>
 <details class="daten"><summary>Daten als Tabelle ({len(zeilen)} Vorlagen)</summary><div class="tabelle-hoch"><table><thead><tr><th>Datum</th><th>Vorlage</th><th>Ja-Inserate</th><th>Ja-Anteil</th></tr></thead><tbody>{tab}</tbody></table></div></details></figure>"""
 
 
@@ -193,13 +207,13 @@ def geld():
     def zeile(r):
         a, b = sorted((r["ja"], r["nein"]))
         t = f'{KURZ[r["anr"]]}: Ja-Lager {z(r["ja"], 2)} Mio., Nein-Lager {z(r["nein"], 2)} Mio. Franken, {z(float(r["ja_volk"]))} % Ja'
-        return (f'<div class="b-zeile" title="{t}"><span class="b-lab">{KURZ[r["anr"]]}</span><span class="spur"><i class="strich grau" style="left:{100 * a / skala:.1f}%;width:{100 * (b - a) / skala:.1f}%"></i>'
+        return (f'<div class="b-zeile" title="{t}"><span class="b-lab">{vorlage(r["anr"], KURZ[r["anr"]])}</span><span class="spur"><i class="strich grau" style="left:{100 * a / skala:.1f}%;width:{100 * (b - a) / skala:.1f}%"></i>'
                 f'<i class="punkt m3" style="left:{100 * r["ja"] / skala:.1f}%"></i><i class="punkt m4" style="left:{100 * r["nein"] / skala:.1f}%"></i></span><span class="b-wert">{z(float(r["ja_volk"]))} % Ja</span></div>')
     g, v = [r for r in d if r["gewinnt"]], [r for r in d if not r["gewinnt"]]
-    tab = "".join(f'<tr><td>{link(swissvotes(r["anr"]), KURZ[r["anr"]])}</td><td>{z(r["ja"], 2)}</td><td>{z(r["nein"], 2)}</td><td>{z(float(r["ja_volk"]))} %</td></tr>' for r in d)
+    tab = "".join(f'<tr><td>{vorlage(r["anr"], KURZ[r["anr"]])}</td><td>{z(r["ja"], 2)}</td><td>{z(r["nein"], 2)}</td><td>{z(float(r["ja_volk"]))} %</td></tr>' for r in d)
     return f"""<figure class="chart" data-kein-glossar><figcaption class="chart-titel">Deklarierte Einnahmen beider Lager und Resultat, {len(d)} Vorlagen</figcaption>
 <ul class="legende"><li><span class="marke m3"></span>Ja-Lager</li><li><span class="marke m4"></span>Nein-Lager</li></ul>
-<div class="balken eng" role="img" aria-label="Bei {len(g)} Vorlagen gewann die Seite mit mehr Geld, bei {len(v)} verlor sie. Alle Werte stehen in der Tabelle darunter.">
+<div class="balken eng" role="group" aria-label="Bei {len(g)} Vorlagen gewann die Seite mit mehr Geld, bei {len(v)} verlor sie. Alle Werte stehen in der Tabelle darunter.">
 <div class="gruppe">Seite mit mehr Geld gewann ({len(g)})</div>
 {chr(10).join(map(zeile, g))}
 <div class="gruppe">Seite mit mehr Geld verlor ({len(v)})</div>
@@ -283,7 +297,7 @@ def inhalt(groessen):
     <p class="text">Seit 2024 müssen Kampagnen ihre Einnahmen offenlegen. Für {g["vorlagen"]} Vorlagen liegen Zahlen vor, zusammen {z(g["summe_mio"])} Millionen Franken. Die Seite mit mehr Geld gewann
        {g["treffer"]["treffer"]}-mal, die Seite des Bundesrats {g["treffer_bundesrat"]["treffer"]}-mal. Mit so wenigen Fällen ist das nur eine Momentaufnahme.</p>
     <p class="text">Es fehlen die Vorlagen ab Juni 2026, weil der Datensatz dazu noch keine Beträge enthält. Darunter ist die Kampagne mit dem bis August 2026 höchsten gemeldeten Budget: die Initiative
-       «Keine 10-Millionen-Schweiz» mit {link(SRF, "16,27 Millionen Franken")}. Dort hatte die
+       {vorlage(686, "«Keine 10-Millionen-Schweiz»")} mit {link(SRF, "16,27 Millionen Franken")}. Dort hatte die
        Nein-Seite mehr Geld und gewann.</p>
     {geld()}
 </section>
@@ -355,6 +369,7 @@ def ersetze(s, muster, neu, anzahl=1, regex=False):
 
 def main(politswiss):
     ziel = Path(politswiss).resolve() / "site" / "geldstudie"
+    lade_archiv(ziel.parent)
     dl = ziel / "downloads"
     dl.mkdir(parents=True, exist_ok=True)
     shutil.copy(BASIS / "Studie_Geld_und_Abstimmungen.pdf", dl / PDF)
