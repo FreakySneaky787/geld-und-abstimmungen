@@ -20,6 +20,7 @@ pip install -r requirements.txt
 python code/analyse.py     # rechnet alles, schreibt ergebnisse/
 python code/pruefung.py    # rechnet die wichtigsten Zahlen unabhängig nach
 python code/grafiken.py    # zeichnet die Grafiken
+python code/pdf.py         # optional: baut das PDF (braucht markdown und Chromium)
 ```
 
 ## Lizenz
