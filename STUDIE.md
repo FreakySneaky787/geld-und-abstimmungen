@@ -36,7 +36,7 @@ Einseitige Werbung reichte aber oft nicht. Bei 57 Vorlagen gab es mehr Ja- als N
 | Seite mit dem grösseren Parteienlager | 88 von 112 | 79 % | 70 bis 85 % |
 | Seite des Bundesrats | 89 von 112 | 79 % | 71 bis 86 % |
 
-Zwei Vorlagen mit gleich vielen Ja- und Nein-Inseraten sind nicht mitgezählt. «Gewinnen» meint das Volksmehr. Zwei Vorlagen scheiterten trotz Volksmehr am Ständemehr: der Familienartikel 2013 und die Konzernverantwortungsinitiative 2020.
+Zwei Vorlagen mit gleich vielen Ja- und Nein-Inseraten sind nicht mitgezählt. «Gewinnen» meint das Volksmehr. Zwei Vorlagen scheiterten trotz Volksmehr am Ständemehr: der [Familienartikel 2013](https://politswiss.ch/abstimmungen/?nr=567) und die [Konzernverantwortungsinitiative 2020](https://politswiss.ch/abstimmungen/?nr=636).
 
 Am aussagekräftigsten sind die 25 Fälle, in denen die Mehrheit der Inserate gegen den Bundesrat warb: **20-mal gewann der Bundesrat, 5-mal die Seite mit mehr Inseraten** ([Liste](ergebnisse/F2_streitfaelle.csv)).
 
@@ -66,16 +66,16 @@ Vorlagen mit mehr Inseraten gingen tendenziell knapper aus (Rangkorrelation −0
 
 Für 20 Vorlagen zwischen März 2024 und März 2026 enthält der Datensatz deklarierte Einnahmen, zusammen 72,5 Millionen Franken. Die Seite mit mehr Geld gewann 10-mal, die Seite des Bundesrats 15-mal. Mit 20 Fällen ist das nur eine Momentaufnahme: Der Unsicherheitsbereich beim Geld reicht von 30 bis 70 %. Dieser Vergleich war im ursprünglichen Plan nicht vorgesehen, er kam nachträglich dazu.
 
-Es fehlen die Vorlagen ab Juni 2026, weil der Datensatz dazu noch keine Beträge enthält. Darunter ist die Kampagne mit dem bis August 2026 höchsten gemeldeten Budget: die Initiative «Keine 10-Millionen-Schweiz» mit [16,27 Millionen Franken](https://www.srf.ch/news/schweiz/urnengang-vom-27-september-fast-acht-millionen-franken-fuer-den-abstimmungskampf-budgetiert). Dort hatte die Nein-Seite mehr Geld und gewann.
+Es fehlen die Vorlagen ab Juni 2026, weil der Datensatz dazu noch keine Beträge enthält. Darunter ist die Kampagne mit dem bis August 2026 höchsten gemeldeten Budget: die Initiative [«Keine 10-Millionen-Schweiz»](https://politswiss.ch/abstimmungen/nachhaltigkeitsinitiative-2026/) mit [16,27 Millionen Franken](https://www.srf.ch/news/schweiz/urnengang-vom-27-september-fast-acht-millionen-franken-fuer-den-abstimmungskampf-budgetiert). Dort hatte die Nein-Seite mehr Geld und gewann.
 
 ![Deklarierte Einnahmen und Resultat bei 20 Vorlagen](grafiken/4_geld_seit_2024.png)
 
-Inserate und Geld zeigen meist in dieselbe Richtung (Rangkorrelation 0,73, Bereich 0,28 bis 0,92, 16 Vorlagen). Es gibt Ausnahmen: Bei der SRG-Initiative warben 52 % der Inserate für ein Ja, das Ja-Lager hatte aber nur 24 % des Geldes.
+Inserate und Geld zeigen meist in dieselbe Richtung (Rangkorrelation 0,73, Bereich 0,28 bis 0,92, 16 Vorlagen). Es gibt Ausnahmen: Bei der [SRG-Initiative](https://politswiss.ch/abstimmungen/srg-initiative-2026/) warben 52 % der Inserate für ein Ja, das Ja-Lager hatte aber nur 24 % des Geldes.
 
 ## Grenzen
 
 - **Korrelation ist nicht Ursache.** Wer eine Niederlage fürchtet, wirbt vielleicht mehr. Dann sieht Werbung wirkungslos aus, obwohl sie Schlimmeres verhindert hat.
-- **Kleine Wirkungen bleiben möglich.** Der Unsicherheitsbereich reicht bis +0,4 Punkte je 10 Punkte Ja-Inserate. Eine Verschiebung von 25 auf 75 % Ja-Inserate könnte also mit bis zu 2,2 Punkten verbunden sein. Die Masseneinwanderungsinitiative wurde 2014 mit [50,33 % Ja](https://swissvotes.ch/vote/580.00) angenommen.
+- **Kleine Wirkungen bleiben möglich.** Der Unsicherheitsbereich reicht bis +0,4 Punkte je 10 Punkte Ja-Inserate. Eine Verschiebung von 25 auf 75 % Ja-Inserate könnte also mit bis zu 2,2 Punkten verbunden sein. Die [Masseneinwanderungsinitiative](https://politswiss.ch/abstimmungen/?nr=580) wurde 2014 mit [50,33 % Ja](https://swissvotes.ch/vote/580.00) angenommen.
 - **Vielleicht wird zu viel herausgerechnet.** Beeinflussen dieselben Geldgeber auch die Parolen der Parteien, dann verdeckt die Parteistärke einen Teil der Wirkung.
 - **Bundesrat und Rechtsform sind nicht trennbar.** Seit 2013 lehnte der Bundesrat jede Volksinitiative im Datensatz ab und befürwortete jede andere Vorlage. Die 79 % erreicht also auch die einfache Regel «Initiativen scheitern, Behördenvorlagen gehen durch».
 - **Inserate sind nicht die ganze Kampagne.** Plakate, Online-Werbung und Versände fehlen. Die Zahl der Inserate nimmt laut Année Politique Suisse [seit 2020 deutlich ab](https://swissvotes.ch/attachments/5c92d3d2c9c0fa13d478622d0be53e255b6203c2536eb8462124b5725d04476c).

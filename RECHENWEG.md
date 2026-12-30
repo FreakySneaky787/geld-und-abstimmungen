@@ -20,13 +20,13 @@ Jede Zahl der Studie entsteht in `code/analyse.py` und steht in `ergebnisse/`. H
 
 Ja-Inserate geteilt durch Ja- plus Nein-Inserate. Neutrale Inserate zählen nicht.
 
-**Beispiel [Biodiversitätsinitiative](https://swissvotes.ch/vote/671.00):** 184 Ja, 150 Nein. 184 ÷ (184 + 150) = **55,09 %**
+**Beispiel [Biodiversitätsinitiative](https://politswiss.ch/abstimmungen/biodiversitaetsinitiative-2024/)** ([Daten bei Swissvotes](https://swissvotes.ch/vote/671.00)): 184 Ja, 150 Nein. 184 ÷ (184 + 150) = **55,09 %**
 
 ## 4. Trefferquoten
 
 Für jede Vorlage: Hat die Seite gewonnen, die mehr Inserate hatte (das grössere Parteienlager, den Bundesrat)? Treffer geteilt durch alle Fälle.
 
-**Beispiel:** Bei der Biodiversitätsinitiative gab es mehr Ja-Inserate, das Volk sagte Nein. Kein Treffer für die Regel «mehr Inserate». Der Bundesrat war dagegen: Treffer für die Regel «Bundesrat».
+**Beispiel:** Bei der [Biodiversitätsinitiative](https://politswiss.ch/abstimmungen/biodiversitaetsinitiative-2024/) gab es mehr Ja-Inserate, das Volk sagte Nein. Kein Treffer für die Regel «mehr Inserate». Der Bundesrat war dagegen: Treffer für die Regel «Bundesrat».
 
 74 Treffer ÷ 112 Fälle = 66,1 %. Der Unsicherheitsbereich folgt der Methode von Wilson.
 
@@ -36,7 +36,7 @@ Die lineare Regression sucht die Formel, die alle 114 Resultate zusammen am best
 
 > Ja-Anteil = 29,86 − 0,0557 × Anteil Ja-Inserate + 0,5103 × Wählendenanteil Ja-Lager − 5,67 (nur bei Volksinitiativen)
 
-**Beispiel Biodiversitätsinitiative** (55,09 % Ja-Inserate, Ja-Lager 38,36 %):
+**Beispiel [Biodiversitätsinitiative](https://politswiss.ch/abstimmungen/biodiversitaetsinitiative-2024/)** (55,09 % Ja-Inserate, Ja-Lager 38,36 %):
 
 | Teil | Rechnung | Wert |
 |---|---|---|
