@@ -42,14 +42,14 @@ STIL = """
 .streu { display: grid; grid-template-columns: 34px 1fr; grid-template-rows: auto 24px auto; font-size: 12px; color: var(--muted); }
 .streu-y { position: relative; } .streu-y span { position: absolute; right: 8px; transform: translateY(-50%); }
 .streu-x { grid-column: 2; position: relative; } .streu-x span { position: absolute; top: 5px; transform: translateX(-50%); }
+.streu-x span, .streu-y span { white-space: nowrap; }
 .streu-titel { grid-column: 2; text-align: center; padding-top: 2px; }
 .feld { position: relative; aspect-ratio: 10 / 7; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
         background-size: 100% 20%, 20% 100%; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .feld .mitte-x, .feld .mitte-y { position: absolute; } .feld .mitte-x { left: 50%; top: 0; bottom: 0; border-left: 1.5px dashed var(--muted); }
 .feld .mitte-y { top: 50%; left: 0; right: 0; border-top: 1.5px dashed var(--muted); }
 .pkt { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; box-shadow: 0 0 0 1.5px var(--white); }
-.pkt::before { content: ""; position: absolute; inset: -6px; }
-.pkt.m2 { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; } .pkt:hover { z-index: 3; box-shadow: 0 0 0 2.5px var(--text); }
+.pkt.m2 { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; } .pkt.an { z-index: 3; box-shadow: 0 0 0 2.5px var(--text); }
 .ecke { position: absolute; font-size: 12px; color: var(--muted); max-width: 46%; line-height: 1.35; } .ecke.lo { left: 8px; top: 6px; } .ecke.ru { right: 8px; bottom: 6px; text-align: right; }
 .name { position: absolute; font-size: 12px; color: var(--text); white-space: nowrap; line-height: 1; transform: translateY(-50%); background: color-mix(in srgb, var(--white) 78%, transparent); padding: 1px 2px; }
 .tipp { position: absolute; z-index: 5; pointer-events: none; background: var(--text); color: var(--bg); font-size: 12.5px; line-height: 1.4; padding: 6px 9px; border-radius: 4px; max-width: 230px; }
@@ -66,24 +66,34 @@ STIL = """
 p.text a, li a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line-strong); }
 p.text a:hover, li a:hover { color: var(--red); text-decoration-color: var(--red); }
 @media (max-width: 560px) { .pkt, .pkt.m1 { width: 8px; height: 8px; margin: -4px 0 0 -4px; } .pkt.m2 { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; } .feld { aspect-ratio: 1; }
-    .name, .ecke { font-size: 11px; } .chart { padding: 14px 12px 10px; } }
+    .name, .ecke { font-size: 11px; } .name.breit { display: none; } .chart { padding: 14px 12px 10px; } }
 """
 
 SKRIPT = """
 <script>
+// Zeigt im Streudiagramm die Vorlage, die dem Zeiger am nächsten liegt (Punkte überlappen sich teilweise).
 (function(){
     var feld = document.querySelector(".feld"); if(!feld) return;
-    var tipp = null;
-    function weg(){ if(tipp){ tipp.remove(); tipp = null; } }
-    function zeig(p){
-        weg(); tipp = document.createElement("div"); tipp.className = "tipp"; tipp.textContent = p.dataset.t; feld.appendChild(tipp);
-        var x = p.offsetLeft + 14, y = p.offsetTop - tipp.offsetHeight - 6;
-        if(x + tipp.offsetWidth > feld.clientWidth) x = p.offsetLeft - tipp.offsetWidth - 6;
+    var punkte = Array.prototype.slice.call(feld.querySelectorAll(".pkt")), aktiv = null, tipp = null;
+    function weg(){ if(aktiv){ aktiv.classList.remove("an"); aktiv = null; } if(tipp){ tipp.remove(); tipp = null; } }
+    function zeig(e){
+        var r = feld.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, best = null, d = 26 * 26;
+        punkte.forEach(function(p){
+            var dx = p.offsetLeft + p.offsetWidth / 2 - mx, dy = p.offsetTop + p.offsetHeight / 2 - my, q = dx * dx + dy * dy;
+            if(q < d){ d = q; best = p; }
+        });
+        if(best === aktiv) return;
+        weg(); if(!best) return;
+        aktiv = best; best.classList.add("an");
+        tipp = document.createElement("div"); tipp.className = "tipp"; tipp.textContent = best.dataset.t; feld.appendChild(tipp);
+        var x = best.offsetLeft + 16, y = best.offsetTop - tipp.offsetHeight - 6;
+        if(x + tipp.offsetWidth > feld.clientWidth) x = best.offsetLeft - tipp.offsetWidth - 6;
         tipp.style.left = Math.max(0, x) + "px"; tipp.style.top = Math.max(0, y) + "px";
     }
-    feld.addEventListener("pointerover", function(e){ var p = e.target.closest(".pkt"); if(p) zeig(p); });
-    feld.addEventListener("pointerout", function(e){ if(e.pointerType === "mouse") weg(); });
-    document.addEventListener("pointerdown", function(e){ if(!e.target.closest(".pkt")) weg(); });
+    feld.addEventListener("pointermove", function(e){ if(e.pointerType === "mouse") zeig(e); });
+    feld.addEventListener("pointerdown", zeig);
+    feld.addEventListener("pointerleave", function(e){ if(e.pointerType === "mouse") weg(); });
+    document.addEventListener("pointerdown", function(e){ if(!feld.contains(e.target)) weg(); });
 })();
 </script>"""
 
@@ -120,7 +130,8 @@ def streudiagramm():
             text, dx, dy, art = namen[r["anr"]]
             x, y = float(r["ins_anteil"]) + dx, 100 - float(r["ja_volk"]) - dy
             schub = ("translateY(-50%)", "translate(-100%, -50%)", "translate(-50%, -50%)")[art]
-            marken.append(f'<span class="name" style="left:{x:.2f}%;top:{y:.2f}%;transform:{schub}">{text}</span>')
+            breit = " breit" if r["anr"] in ("665", "671", "639") else ""  # auf dem Handy ausgeblendet, dort zu eng
+            marken.append(f'<span class="name{breit}" style="left:{x:.2f}%;top:{y:.2f}%;transform:{schub}">{text}</span>')
     tab = "".join(f'<tr><td>{r["datum"]}</td><td>{link(swissvotes(r["anr"]), html.escape(r["titel"]))}</td>'
                   f'<td>{z(float(r["ins_anteil"]), 0)} %</td><td>{z(float(r["ja_volk"]))} %</td></tr>' for r in reversed(zeilen))
     a = E["auswahl"]
