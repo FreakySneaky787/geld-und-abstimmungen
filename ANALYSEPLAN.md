@@ -109,3 +109,8 @@ Deutscher Text, Tabellen, Grafiken, Code und ein Rechenweg, mit dem sich jede Za
 3. **F4:** `inserate-je-ausgabe` fehlt ab 2024. Zusätzlich wird deshalb mit `inserate-total` gerechnet.
 4. **Ergänzung, nicht Teil des ursprünglichen Plans:** Trefferquote der Seite mit den höheren deklarierten Einnahmen seit 2024. Nur beschreibend.
 5. **Finanzdaten:** Vorlagen, bei denen beide Seiten 0 Franken ausweisen (Bargeld, Nr. 682.1/682.2), haben keinen Anteil und fallen dort weg.
+
+**30. Dezember 2026, nach der ersten Berechnung** (ändert das Hauptmodell und die Auswahl nicht):
+
+6. Ergänzt wurden die Angabe, ab welcher Grösse ein Zusammenhang erkennbar wäre, ein Rechenbeispiel und ein Binomialtest zu den Streitfällen in F2 (nur in `ergebnisse.json`).
+7. Zumofen (2016) wird in der Studie nicht zitiert. Der Volltext war nicht zugänglich, und die gefundenen Zusammenfassungen widersprechen sich. Neu aufgenommen ist Barbieri (2026).

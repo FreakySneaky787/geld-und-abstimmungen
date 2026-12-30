@@ -1,0 +1,214 @@
+{
+  "auswahl": {
+    "vorlagen_ab_2013": 128,
+    "mit_inseratedaten": 118,
+    "hauptauswertung": 114,
+    "abstimmungstage": 43,
+    "initiativen": 55,
+    "behoerdenvorlagen": 59
+  },
+  "F1": {
+    "ins_anteil_median": 50.715,
+    "ins_eine_seite_mind_75_prozent": 64,
+    "n": 114,
+    "ins_median_initiativen": 23.98,
+    "ins_median_behoerden": 71.19,
+    "mehr_ja_inserate": 57,
+    "mehr_ja_inserate_volk_nein": 22,
+    "mehr_nein_inserate": 55,
+    "mehr_nein_inserate_volk_ja": 16
+  },
+  "F2_gleichstaende": {
+    "Mehr Inserate": 2,
+    "Grösseres Parteienlager": 0,
+    "Position des Bundesrats": 0
+  },
+  "F2": {
+    "Mehr Inserate": {
+      "treffer": 74.0,
+      "n": 112.0,
+      "quote": 66.07142857142857,
+      "bereich_unten": 56.90006806867787,
+      "bereich_oben": 74.1768886327418
+    },
+    "Grösseres Parteienlager": {
+      "treffer": 88.0,
+      "n": 112.0,
+      "quote": 78.57142857142857,
+      "bereich_unten": 70.0919913787514,
+      "bereich_oben": 85.15593164599467
+    },
+    "Position des Bundesrats": {
+      "treffer": 89.0,
+      "n": 112.0,
+      "quote": 79.46428571428571,
+      "bereich_unten": 71.066346806868,
+      "bereich_oben": 85.90807381240137
+    }
+  },
+  "F2_streitfaelle": {
+    "n": 25,
+    "inserate_gewinnen": 5,
+    "bundesrat_gewinnt": 20,
+    "p_binomial": 0.004077315330505371
+  },
+  "F2_volk_ja_staende_nein": [
+    "Bundesbeschluss über die Familienpolitik",
+    "Konzernverantwortungsinitiative"
+  ],
+  "F3_haupt": {
+    "je_10_punkte": -0.5567336690560782,
+    "bereich_unten": -1.5624779820431067,
+    "bereich_oben": 0.4490106439309502,
+    "p": 0.27029424936123003,
+    "n": 114,
+    "r2": 0.5506724786850685,
+    "nachweisbar_ab": 1.3954261972796982
+  },
+  "beispiel_671": {
+    "ins_ja": 184.0,
+    "ins_nein": 150.0,
+    "ins_anteil": 55.09,
+    "ja_lager": 38.36,
+    "ja_volk": 36.96,
+    "modellwert": 40.69390773340952
+  },
+  "F3_ohne_kontrollen": {
+    "je_10_punkte": 1.965349076869308,
+    "bereich_unten": 1.027223229376874,
+    "bereich_oben": 2.903474924361742,
+    "p": 0.0001246214528340342,
+    "n": 114
+  },
+  "F3_vorhersagefehler": {
+    "nur_durchschnitt": 12.998052422595112,
+    "nur_inserate": 11.626019463954549,
+    "parteien_und_rechtsform": 8.185285592157541,
+    "parteien_rechtsform_inserate": 8.219680476066419
+  },
+  "F3_korrelation_der_erklaerenden": {
+    "ins_anteil": {
+      "ins_anteil": 1.0,
+      "ja_lager": 0.64,
+      "initiative": -0.57
+    },
+    "ja_lager": {
+      "ins_anteil": 0.64,
+      "ja_lager": 1.0,
+      "initiative": -0.84
+    },
+    "initiative": {
+      "ins_anteil": -0.57,
+      "ja_lager": -0.84,
+      "initiative": 1.0
+    }
+  },
+  "F3_robustheit": {
+    "Hauptmodell": {
+      "je_10_punkte": -0.5567336690560782,
+      "bereich_unten": -1.5624779820431067,
+      "bereich_oben": 0.4490106439309502,
+      "p": 0.27029424936123003,
+      "n": 114.0
+    },
+    "Mindestens 1 Inserat": {
+      "je_10_punkte": -0.489928312421144,
+      "bereich_unten": -1.4957781769610352,
+      "bereich_oben": 0.5159215521187472,
+      "p": 0.3312533868850783,
+      "n": 117.0
+    },
+    "Mindestens 30 Inserate": {
+      "je_10_punkte": -0.49316003381578344,
+      "bereich_unten": -1.442482395081446,
+      "bereich_oben": 0.45616232744987933,
+      "p": 0.3000566037882056,
+      "n": 102.0
+    },
+    "Nur Volksinitiativen": {
+      "je_10_punkte": -0.4760311948693551,
+      "bereich_unten": -2.1338402826659166,
+      "bereich_oben": 1.1817778929272065,
+      "p": 0.5630581357563009,
+      "n": 55.0
+    },
+    "Nur Behördenvorlagen": {
+      "je_10_punkte": -0.6301314989405344,
+      "bereich_unten": -1.8514047087584218,
+      "bereich_oben": 0.5911417108773529,
+      "p": 0.3014675704238384,
+      "n": 59.0
+    },
+    "Nur 2013 bis 2019": {
+      "je_10_punkte": -0.42609395419993223,
+      "bereich_unten": -1.7866061109199447,
+      "bereich_oben": 0.93441820252008,
+      "p": 0.5227336596393474,
+      "n": 61.0
+    },
+    "Nur ab 2020": {
+      "je_10_punkte": -0.31899170916555963,
+      "bereich_unten": -1.4184285642117347,
+      "bereich_oben": 0.7804451458806155,
+      "p": 0.5508596144461279,
+      "n": 53.0
+    },
+    "Nur knappe (45 bis 55 % Ja)": {
+      "je_10_punkte": -0.5449814931862349,
+      "bereich_unten": -1.0554850775809872,
+      "bereich_oben": -0.034477908791482464,
+      "p": 0.0378097672818674,
+      "n": 24.0
+    },
+    "Ohne einflussreiche Einzelfälle": {
+      "je_10_punkte": -0.45214270925316513,
+      "bereich_unten": -1.1624287635047121,
+      "bereich_oben": 0.2581433449983819,
+      "p": 0.2056497036686107,
+      "n": 104.0
+    },
+    "Gemeinsame Kampagnen einmal": {
+      "je_10_punkte": -0.5494943862188897,
+      "bereich_unten": -1.5555860270635384,
+      "bereich_oben": 0.45659725462575906,
+      "p": 0.2766464129870967,
+      "n": 112.0
+    }
+  },
+  "F4_total": {
+    "rho": -0.21685085395758302,
+    "bereich_unten": -0.3780477158002173,
+    "bereich_oben": -0.04421460538554982,
+    "n": 114
+  },
+  "F4_je_ausgabe": {
+    "rho": -0.25459723046121635,
+    "bereich_unten": -0.4244655920575405,
+    "bereich_oben": -0.06287974456136576,
+    "n": 96
+  },
+  "F5": {
+    "rho": 0.7294117647058823,
+    "bereich_unten": 0.2824871559249823,
+    "bereich_oben": 0.923076923076923,
+    "n": 16
+  },
+  "geld": {
+    "vorlagen": 20,
+    "summe_mio": 72.464087,
+    "treffer": {
+      "treffer": 10,
+      "n": 20,
+      "quote": 50.0,
+      "bereich_unten": 29.929800819821228,
+      "bereich_oben": 70.07019918017878
+    },
+    "treffer_bundesrat": {
+      "treffer": 15,
+      "n": 20,
+      "quote": 75.0,
+      "bereich_unten": 53.129912238125584,
+      "bereich_oben": 88.81382985923344
+    }
+  }
+}
